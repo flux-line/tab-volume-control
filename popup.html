@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <style>
+    :root {
+      --bg: #000000;
+      --card: #09090b;
+      --border: #27272a;
+      --text: #ffffff;
+      --text-muted: #71717a;
+      --accent: #ffffff;
+    }
+    body {
+      width: 320px;
+      margin: 0;
+      padding: 16px;
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 12px;
+      letter-spacing: -0.02em;
+    }
+    .header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 16px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 8px;
+    }
+    .title {
+      font-weight: 700;
+      text-transform: uppercase;
+      font-size: 11px;
+      color: var(--accent);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .title::before {
+      content: '';
+      display: inline-block;
+      width: 6px;
+      height: 6px;
+      background: var(--accent);
+    }
+    .subtitle {
+      font-size: 10px;
+      color: var(--text-muted);
+    }
+    .tab-item {
+      background: var(--card);
+      border: 1px solid var(--border);
+      padding: 12px;
+      margin-bottom: 8px;
+      box-sizing: border-box;
+    }
+    .tab-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 10px;
+      gap: 12px;
+    }
+    .tab-title {
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      font-weight: 500;
+      color: var(--text);
+      flex: 1;
+    }
+    .vol-value {
+      color: var(--accent);
+      font-weight: 700;
+      font-size: 11px;
+    }
+    .slider-container {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+    input[type="range"] {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 2px;
+      background: var(--border);
+      outline: none;
+      margin: 8px 0;
+    }
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 12px;
+      height: 12px;
+      background: var(--accent);
+      border: 1px solid var(--bg);
+      cursor: pointer;
+      transition: transform 0.1s ease;
+    }
+    input[type="range"]::-webkit-slider-thumb:hover {
+      transform: scale(1.15);
+    }
+    input[type="range"]:disabled {
+      opacity: 0.3;
+      cursor: not-allowed;
+    }
+    input[type="range"]:disabled::-webkit-slider-thumb {
+      background: var(--text-muted);
+      cursor: not-allowed;
+    }
+    .empty {
+      color: var(--text-muted);
+      text-align: center;
+      padding: 24px 8px;
+      border: 1px dashed var(--border);
+      font-size: 11px;
+      line-height: 1.5;
+    }
+    .hint {
+      font-size: 10px;
+      color: var(--text-muted);
+      margin-top: 6px;
+      text-transform: uppercase;
+      font-size: 9px;
+      letter-spacing: 0.05em;
+    }
+  </style>
+</head>
+<body>
+  <div class="header">
+    <div class="title">VOLUME.CTRL</div>
+    <div class="subtitle">v1.0</div>
+  </div>
+  <div id="tabs-list"></div>
+  <script src="popup.js"></script>
+</body>
+</html>
