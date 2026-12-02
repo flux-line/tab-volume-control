@@ -7,16 +7,38 @@ chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
     startCapture(message.tabId, message.streamId)
       .then(() => sendResponse({ success: true }))
       .catch(err => sendResponse({ success: false, error: err.message }));
-    return true; // Указываем, что ответ придет асинхронно
+    return true;
   }
 
   if (message.type === 'SET_VOLUME') {
     const tabData = audioTabs.get(message.tabId);
     if (tabData) {
-      tabData.gainNode.gain.value = message.volume;
-      tabData.volume = message.volume;
+      const vol = Math.min(2, Math.max(0, message.volume));
+      tabData.gainNode.gain.setTargetAtTime(vol, tabData.audioCtx.currentTime, 0.015);
+      tabData.volume = vol;
+      if (vol > 0) {
+        tabData.prevVolume = vol;
+      }
     }
     sendResponse({ success: true });
+  }
+
+  if (message.type === 'TOGGLE_MUTE') {
+    const tabData = audioTabs.get(message.tabId);
+    if (!tabData) {
+      sendResponse({ success: false });
+      return;
+    }
+    const nextVol = tabData.volume > 0
+      ? 0
+      : (tabData.prevVolume > 0 ? tabData.prevVolume : 1.0);
+
+    if (tabData.volume > 0) {
+      tabData.prevVolume = tabData.volume;
+    }
+    tabData.volume = nextVol;
+    tabData.gainNode.gain.setTargetAtTime(nextVol, tabData.audioCtx.currentTime, 0.015);
+    sendResponse({ success: true, volume: nextVol });
   }
 
   if (message.type === 'GET_STATE') {
@@ -25,6 +47,13 @@ chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
       state[id] = data.volume;
     }
     sendResponse(state);
+  }
+
+  if (message.type === 'CLOSE_IF_IDLE') {
+    if (audioTabs.size === 0) {
+      window.close();
+    }
+    sendResponse({ success: true });
   }
 });
 
@@ -43,17 +72,39 @@ async function startCapture(tabId, streamId) {
 
   const audioCtx = new AudioContext();
   const source = audioCtx.createMediaStreamSource(media);
+
   const gainNode = audioCtx.createGain();
-  
-  gainNode.gain.value = 1.0; // 100% по умолчанию
+  gainNode.gain.value = 1.0;
+
+  // Защитный лимитер от клиппинга при усилении 100%–200%
+  const limiterNode = audioCtx.createDynamicsCompressor();
+  limiterNode.threshold.value = -1.0;
+  limiterNode.knee.value = 0.0;
+  limiterNode.ratio.value = 20.0;
+  limiterNode.attack.value = 0.002;
+  limiterNode.release.value = 0.05;
+
   source.connect(gainNode);
-  gainNode.connect(audioCtx.destination);
+  gainNode.connect(limiterNode);
+  limiterNode.connect(audioCtx.destination);
 
-  // Очищаем ресурсы, если вкладка закрылась или поток оборвался
-  media.getAudioTracks()[0].onended = () => {
-    audioCtx.close();
-    audioTabs.delete(tabId);
-  };
+  const track = media.getAudioTracks()[0];
+  if (track) {
+    track.onended = async () => {
+      await audioCtx.close().catch(() => {});
+      audioTabs.delete(tabId);
+      if (audioTabs.size === 0) {
+        window.close();
+      }
+    };
+  }
 
-  audioTabs.set(tabId, { audioCtx, gainNode, media, volume: 1.0 });
+  audioTabs.set(tabId, {
+    audioCtx,
+    gainNode,
+    limiterNode,
+    media,
+    volume: 1.0,
+    prevVolume: 1.0
+  });
 }

@@ -6,10 +6,13 @@
     :root {
       --bg: #000000;
       --card: #09090b;
+      --card-hover: #121215;
       --border: #27272a;
+      --border-active: #52525b;
       --text: #ffffff;
       --text-muted: #71717a;
       --accent: #ffffff;
+      --fill: #d4d4d8;
     }
     body {
       width: 320px;
@@ -20,12 +23,13 @@
       font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
       font-size: 12px;
       letter-spacing: -0.02em;
+      user-select: none;
     }
     .header {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      margin-bottom: 16px;
+      margin-bottom: 14px;
       border-bottom: 1px solid var(--border);
       padding-bottom: 8px;
     }
@@ -52,35 +56,96 @@
     .tab-item {
       background: var(--card);
       border: 1px solid var(--border);
-      padding: 12px;
+      padding: 11px 12px;
       margin-bottom: 8px;
       box-sizing: border-box;
     }
     .tab-header {
       display: flex;
       justify-content: space-between;
-      align-items: baseline;
+      align-items: center;
       margin-bottom: 10px;
-      gap: 12px;
+      gap: 8px;
+    }
+    .tab-link {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      min-width: 0;
+      flex: 1;
+      padding: 3px 5px;
+      margin-left: -5px;
+      border: 1px solid transparent;
+      cursor: pointer;
+      color: var(--text);
+      transition: border-color 0.1s ease, background-color 0.1s ease;
+    }
+    .tab-link:hover {
+      background: var(--card-hover);
+      border-color: var(--border);
     }
     .tab-title {
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
       font-weight: 500;
-      color: var(--text);
-      flex: 1;
+      font-size: 11px;
     }
-    .vol-value {
+    .jump-icon {
+      flex-shrink: 0;
+      color: var(--text-muted);
+      transition: color 0.1s ease, transform 0.1s ease;
+    }
+    .tab-link:hover .jump-icon {
       color: var(--accent);
+      transform: translate(1px, -1px);
+    }
+    .mute-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background: var(--card-hover);
+      border: 1px solid var(--border);
+      color: var(--accent);
+      font-family: inherit;
       font-weight: 700;
       font-size: 11px;
+      padding: 3px 6px;
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: border-color 0.1s ease, color 0.1s ease;
+    }
+    .mute-btn:hover:not(:disabled) {
+      border-color: var(--accent);
+    }
+    .mute-btn.muted {
+      color: var(--text-muted);
+      background: var(--card);
+    }
+    .mute-btn:disabled {
+      opacity: 0.35;
+      cursor: not-allowed;
     }
     .slider-container {
       position: relative;
       display: flex;
       align-items: center;
+      height: 18px;
     }
+    .slider-container::before,
+    .slider-container::after {
+      content: '';
+      position: absolute;
+      left: 50%;
+      width: 1px;
+      height: 3px;
+      background: var(--border-active);
+      transform: translateX(-50%);
+      pointer-events: none;
+    }
+    .slider-container::before { top: 1px; }
+    .slider-container::after { bottom: 1px; }
+
     input[type="range"] {
       -webkit-appearance: none;
       appearance: none;
@@ -88,7 +153,7 @@
       height: 2px;
       background: var(--border);
       outline: none;
-      margin: 8px 0;
+      margin: 0;
     }
     input[type="range"]::-webkit-slider-thumb {
       -webkit-appearance: none;
@@ -120,21 +185,32 @@
       line-height: 1.5;
     }
     .hint {
-      font-size: 10px;
       color: var(--text-muted);
       margin-top: 6px;
       text-transform: uppercase;
       font-size: 9px;
       letter-spacing: 0.05em;
     }
+    .footer-keys {
+      margin-top: 10px;
+      padding-top: 8px;
+      border-top: 1px solid var(--border);
+      font-size: 9px;
+      color: var(--text-muted);
+      text-align: center;
+      letter-spacing: 0.04em;
+    }
   </style>
 </head>
 <body>
   <div class="header">
     <div class="title">VOLUME.CTRL</div>
-    <div class="subtitle">v1.0</div>
+    <div class="subtitle">v1.1</div>
   </div>
   <div id="tabs-list"></div>
+  <div id="footer-keys" class="footer-keys" style="display: none;">
+    DBL-CLICK: 100% &nbsp;•&nbsp; WHEEL: ±5%
+  </div>
   <script src="popup.js"></script>
 </body>
 </html>

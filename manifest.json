@@ -1,8 +1,8 @@
 {
   "manifest_version": 3,
-  "name": "Tab Volume Control",
-  "version": "1.0",
-  "description": "Индивидуальная регулировка и усиление громкости для каждой вкладки",
+  "name": "VOLUME.CTRL — Tab Volume Control",
+  "version": "1.1",
+  "description": "Minimalist per-tab volume controller & 200% audio booster with zero idle RAM footprint.",
   "permissions": [
     "tabCapture",
     "offscreen",
@@ -10,7 +10,7 @@
   ],
   "action": {
     "default_popup": "popup.html",
-    "default_title": "Громкость вкладок"
+    "default_title": "VOLUME.CTRL"
   },
   "icons": {
     "16": "icon16.png",
