@@ -1,12 +1,20 @@
 <div align="center">
-  <img src="./icon128.png" alt="VOLUME.CTRL Logo" width="84" height="84" />
+  <img src="./icon128.png" alt="VOLUME.CTRL Logo" width="76" height="76" />
   <h1>VOLUME.CTRL</h1>
   <p><strong>Minimalist per-tab volume controller & 200% audio booster for Chromium browsers.</strong></p>
+  <p>
+    <img src="https://img.shields.io/badge/Manifest-V3-000000?style=flat-square&logo=googlechrome&logoColor=white" alt="Manifest V3" />
+    <img src="https://img.shields.io/badge/Idle_RAM-0_MB-000000?style=flat-square" alt="0 MB Idle RAM" />
+    <img src="https://img.shields.io/badge/Boost-Up_to_200%25-000000?style=flat-square" alt="200% Boost" />
+    <img src="https://img.shields.io/github/license/sologubleo6-pixel/tab-volume-control?style=flat-square&color=000000" alt="MIT License" />
+  </p>
   <p>
     <a href="#english">English</a> •
     <a href="#русский">Русский</a> •
     <a href="https://github.com/sologubleo6-pixel/tab-volume-control/releases/latest">Download Latest Release</a>
   </p>
+  <br />
+  <img src="./preview.png" alt="VOLUME.CTRL Interface Preview" width="100%" />
 </div>
 
 ---
@@ -18,7 +26,7 @@ A lightweight, brutalist Chrome extension (Manifest V3) designed for individual 
 ### Features
 * **Per-Tab Volume & Boost (`0% – 200%`)** — Fine-tune quiet streams or balance multiple audio sources independently via the Web Audio API (`GainNode`).
 * **Zero Idle RAM Footprint** — No background Service Worker running 24/7. The UI process completely unloads when the popup is closed; audio processing runs only for actively captured tabs.
-* **100% Local & Private** — No analytics, no tracking, no external network requests. Everything runs locally in your browser.
+* **100% Local & Private** — No `<all_urls>` host permissions, no content script injection, no analytics, and zero network requests.
 * **Browser Compatibility** — Works on Google Chrome, Microsoft Edge, Brave, Opera, Vivaldi, and Yandex Browser.
 
 ### Installation
@@ -42,7 +50,7 @@ A lightweight, brutalist Chrome extension (Manifest V3) designed for individual 
 ### Особенности
 * **Громкость и усиление для каждой вкладки (`0% – 200%`)** — независимая настройка звука и разгон тихих видео через Web Audio API (`GainNode`).
 * **Нулевой расход оперативной памяти в простое** — в расширении нет фонового Service Worker, висящего в памяти 24/7. Интерфейс полностью выгружается при закрытии окна, а аудиодвижок работает только для захваченных вкладок.
-* **Полная приватность** — никакой телеметрии, аналитики и сетевых запросов. Весь звук обрабатывается строго локально.
+* **Полная приватность** — не запрашивает доступ к содержимому сайтов (`<all_urls>`), не внедряет скрипты в страницы и не отправляет сетевых запросов.
 * **Совместимость** — работает в Google Chrome, Microsoft Edge, Brave, Opera, Vivaldi и Яндекс Браузере.
 
 ### Установка
