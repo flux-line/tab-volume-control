@@ -21,13 +21,20 @@
 
 ## English
 
-A lightweight, brutalist Chrome extension (Manifest V3) designed for individual tab volume control and audio amplification up to **200%** with zero persistent background overhead.
+A lightweight, brutalist Chrome extension (Manifest V3) for individual tab volume control and distortion-free audio amplification up to **200%** with zero persistent background overhead.
 
 ### Features
-* **Per-Tab Volume & Boost (`0% – 200%`)** — Fine-tune quiet streams or balance multiple audio sources independently via the Web Audio API (`GainNode`).
-* **Zero Idle RAM Footprint** — No background Service Worker running 24/7. The UI process completely unloads when the popup is closed; audio processing runs only for actively captured tabs.
+* **Per-Tab Volume & Boost (`0% – 200%`)** — Independent volume control via Web Audio API (`GainNode`) with smooth ramping to prevent audio clicks.
+* **Brickwall Anti-Clipping Limiter** — Built-in `DynamicsCompressorNode` (`-1 dBFS` threshold, `20:1` ratio) keeps boosted quiet streams clean without harsh peak clipping.
+* **True 0 MB Idle RAM Footprint** — No background Service Worker running 24/7. The UI unloads on close, and the `offscreen` audio document calls `window.close()` automatically when the last captured tab closes.
 * **100% Local & Private** — No `<all_urls>` host permissions, no content script injection, no analytics, and zero network requests.
-* **Browser Compatibility** — Works on Google Chrome, Microsoft Edge, Brave, Opera, Vivaldi, and Yandex Browser.
+* **Chromium Compatibility** — Works on Google Chrome, Microsoft Edge, Brave, Opera, Vivaldi, and Yandex Browser.
+
+### Controls
+* **Mute / Unmute** — Click the `[ 🔊 100% ]` button to toggle mute while remembering your previous volume.
+* **Jump to Tab** — Click any background tab title (`↗`) to switch directly to it.
+* **Fine Adjust** — Scroll the mouse wheel over any card (`±5%`).
+* **Reset to 100%** — Double-click the slider to snap back to the center calibration mark.
 
 ### Installation
 1. Download the latest `.zip` archive from **[Releases](https://github.com/sologubleo6-pixel/tab-volume-control/releases/latest)** and extract it to a permanent folder.
@@ -36,11 +43,6 @@ A lightweight, brutalist Chrome extension (Manifest V3) designed for individual 
 4. Click **Load unpacked** and select the extracted folder.
 5. Pin **VOLUME.CTRL** to your browser toolbar.
 
-### Usage
-1. Switch to the tab playing audio or video.
-2. Click the **VOLUME.CTRL** icon in the toolbar to capture the tab's audio stream (required by Chrome's security model).
-3. Adjust the slider from `0%` to `200%`. Captured tabs remain listed and controllable from any tab until closed.
-
 ---
 
 ## Русский
@@ -48,10 +50,17 @@ A lightweight, brutalist Chrome extension (Manifest V3) designed for individual 
 Минималистичное расширение для браузеров на базе Chromium (Manifest V3) для индивидуальной регулировки громкости каждой вкладки и усиления тихого звука до **200%** без фоновой нагрузки на систему.
 
 ### Особенности
-* **Громкость и усиление для каждой вкладки (`0% – 200%`)** — независимая настройка звука и разгон тихих видео через Web Audio API (`GainNode`).
-* **Нулевой расход оперативной памяти в простое** — в расширении нет фонового Service Worker, висящего в памяти 24/7. Интерфейс полностью выгружается при закрытии окна, а аудиодвижок работает только для захваченных вкладок.
-* **Полная приватность** — не запрашивает доступ к содержимому сайтов (`<all_urls>`), не внедряет скрипты в страницы и не отправляет сетевых запросов.
+* **Громкость и усиление (`0% – 200%`)** — независимая настройка звука через Web Audio API (`GainNode`) с плавным изменением уровня без щелчков.
+* **Защитный лимитер от хрипа** — встроенный `DynamicsCompressorNode` (порог `-1 dBFS`, `ratio 20:1`) подрезает перегруженные пики при разгоне тихих видео до 200%.
+* **Честный 0 МБ в простое** — в расширении нет фонового Service Worker. Интерфейс выгружается сразу после закрытия окна, а `offscreen`-документ автоматически закрывается через `window.close()`, когда закрыта последняя аудиовкладка.
+* **Полная приватность** — без доступа к содержимому сайтов (`<all_urls>`), инъекций в страницы, аналитики и сетевых запросов.
 * **Совместимость** — работает в Google Chrome, Microsoft Edge, Brave, Opera, Vivaldi и Яндекс Браузере.
+
+### Управление
+* **Mute / Unmute** — клик по кнопке `[ 🔊 100% ]` выключает и возвращает звук с запоминанием прошлого уровня.
+* **Переход на вкладку** — клик по названию фоновой вкладки со стрелкой `↗` сразу переключает на неё.
+* **Колесико мыши** — прокрутка над карточкой меняет громкость с шагом `±5%`.
+* **Сброс на 100%** — двойной клик по ползунку возвращает громкость к центральной калибровочной риске.
 
 ### Установка
 1. Скачайте свежий `.zip`-архив из раздела **[Releases](https://github.com/sologubleo6-pixel/tab-volume-control/releases/latest)** и распакуйте его в любую папку.
@@ -59,8 +68,3 @@ A lightweight, brutalist Chrome extension (Manifest V3) designed for individual 
 3. В правом верхнем углу включите **Режим разработчика** (*Developer mode*).
 4. Нажмите **Загрузить распакованное расширение** (*Load unpacked*) и выберите распакованную папку.
 5. Закрепите иконку **VOLUME.CTRL** на панели расширений.
-
-### Использование
-1. Перейдите на вкладку, где играет звук или видео.
-2. Нажмите на иконку **VOLUME.CTRL** на панели браузера, чтобы активировать захват аудиопотока (ограничение безопасности Chrome).
-3. Выставьте нужную громкость от `0%` до `200%`. Захваченные вкладки остаются в общем списке и доступны для регулировки с любой другой вкладки.
